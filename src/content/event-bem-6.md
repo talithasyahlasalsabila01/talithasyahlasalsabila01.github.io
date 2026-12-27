@@ -6,7 +6,7 @@ category: "bem"
 badge: "Event BEM"
 period: "SEPTEMBER"
 description: "Perayaan penutup periode bersama seluruh elemen organisasi, penuh apresiasi dan kenangan tak terlupakan."
-cover: "./images/event-bem-6/dokum1.png"
+cover: "./images/event-bem-6/dokum1.jpg"
 photos:
   - src: "./images/event-bem-6/dokum1.jpg"
   - src: "./images/event-bem-6/dokum2.jpg"
