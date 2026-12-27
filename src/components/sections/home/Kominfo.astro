@@ -9,7 +9,7 @@ import { getFolders } from "../../../data/folders.js";
 const k = (await getFolders()).find(f => f.category === "kementerian")!;
 ---
 <Container variant={'lg'} class="items-center px-6">
-    <Heading tagName="h2" tagSize="h2" class="text-center">{k.title}</Heading>
+<Heading tagName="h2" tagSize="h2" class="text-center max-md:!text-[30px] max-md:!leading-[1.1]">{k.title}</Heading>
     <div class="flex flex-col gap-4 w-full">
         <a href={`/works/${k.slug}`} class="relative block p-4 border-3 border-base-900">
     <Image src={k.cover} alt={k.title} class="w-full aspect-video object-cover" />
