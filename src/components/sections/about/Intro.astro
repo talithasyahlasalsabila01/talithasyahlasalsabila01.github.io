@@ -1,0 +1,19 @@
+---
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+import { PORTOFOLIO } from "../../../data/profil.js";
+---
+<Container variant={'md'} class="px-6">
+    <Heading tagName="h2" tagSize="h2" class="text-center">Peran &amp; Skill</Heading>
+    {PORTOFOLIO.map(p => (
+        <div class="flex flex-col gap-4">
+            <div class="p-6 border-3 border-base-900 text-base-900">
+                <Text variant={'xl'} class="mb-4">{p.title}</Text>
+                <ul class="list-disc pl-5">{p.items.map(i => <li><Text>{i}</Text></li>)}</ul>
+            </div>
+            <ContainerBottom />
+        </div>
+    ))}
+</Container>

@@ -1,0 +1,10 @@
+---
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Link from "../../elements/Link.astro";
+import { PROFIL } from "../../../data/profil.js";
+---
+<Container variant={'md'} class="items-center pt-32 px-6">
+    <Heading tagName="h1" tagSize="h2" class="text-center">Kontak</Heading>
+    {PROFIL.kontak.map(k => <Link variant={'button'} href={k.url}>{k.label}</Link>)}
+</Container>

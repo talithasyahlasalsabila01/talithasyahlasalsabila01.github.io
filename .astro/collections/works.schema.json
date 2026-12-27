@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "kementerian",
+        "bem",
+        "eksternal"
+      ]
+    },
+    "badge": {
+      "type": "string"
+    },
+    "period": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "cover": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "src"
+        ]
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "slug",
+    "order",
+    "category",
+    "badge",
+    "period",
+    "description",
+    "photos"
+  ]
+}

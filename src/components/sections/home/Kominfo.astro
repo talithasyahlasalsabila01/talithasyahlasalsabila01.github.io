@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import Link from "../../elements/Link.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+import { getFolders } from "../../../data/folders.js";
+const k = (await getFolders()).find(f => f.category === "kementerian")!;
+---
+<Container variant={'lg'} class="items-center px-6">
+    <Heading tagName="h2" tagSize="h2" class="text-center">{k.title}</Heading>
+    <div class="flex flex-col gap-4 w-full">
+        <a href={`/works/${k.slug}`} class="relative block p-4 border-3 border-base-900">
+    <Image src={k.cover} alt={k.title} class="w-full aspect-video object-cover" />
+    <span class="absolute inset-x-4 bottom-4 bg-black/70 py-3 text-center font-grunge text-32 uppercase text-base-900">
+        Klik untuk kenangan lainnya
+    </span>
+</a>
+        <ContainerBottom />
+    </div>
+    <Text class="text-base-900 text-center">{k.description}</Text>
+</Container>

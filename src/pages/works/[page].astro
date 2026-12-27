@@ -1,0 +1,41 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Container from "../../components/elements/Container.astro";
+import { Image } from "astro:assets";
+import { getFolders } from "../../data/folders.js";
+
+export async function getStaticPaths() {
+    return (await getFolders()).map(f => ({ params: { page: f.slug }, props: { f } }));
+}
+const { f } = Astro.props;
+---
+<Layout title={f.title} description={f.description}>
+    <Container variant={'xl'} class="items-center pt-24 px-6">
+        <div class="w-full max-w-2xl">
+<div id="slider" class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] border-3 border-base-900">                {f.photos.map((p: any) => (
+                    <div class="relative min-w-full snap-center overflow-hidden flex items-center justify-center">
+    <div class="absolute inset-0 bg-cover bg-center blur-2xl scale-125 opacity-70" style={`background-image: url(${p.src.src})`}></div>
+    <Image src={p.src} alt={f.title} class="relative w-full h-auto max-h-[80vh] object-contain" />
+</div>
+                ))}
+            </div>
+            <div class="flex justify-between items-center mt-3 font-grunge text-24 uppercase text-base-900">
+                <button id="prev" class="cursor-pointer">←</button>
+                <span id="hitung">1 / {f.photos.length}</span>
+                <button id="next" class="cursor-pointer">→</button>
+            </div>
+        </div>
+    </Container>
+</Layout>
+
+<script>
+    const slider = document.getElementById('slider')!;
+    const hitung = document.getElementById('hitung')!;
+    const total = slider.children.length;
+    const geser = (arah: number) => slider.scrollBy({ left: arah * slider.clientWidth, behavior: 'smooth' });
+    document.getElementById('prev')!.onclick = () => geser(-1);
+    document.getElementById('next')!.onclick = () => geser(1);
+    slider.addEventListener('scroll', () => {
+        hitung.textContent = `${Math.round(slider.scrollLeft / slider.clientWidth) + 1} / ${total}`;
+    });
+</script>
