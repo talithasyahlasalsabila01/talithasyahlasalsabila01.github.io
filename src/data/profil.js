@@ -34,7 +34,7 @@ export const PORTOFOLIO = [
   {
     "title": "Alat & Keterampilan",
     "items": [
-      "Some things are better kept private. For further information or collaboration inquiries, kindly reach out via email."
+      "Some things are better kept private. For further information or collaboration inquiries, kindly reach out via contact."
     ]
   },
   {

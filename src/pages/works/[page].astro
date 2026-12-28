@@ -10,22 +10,18 @@ export async function getStaticPaths() {
 const { f } = Astro.props;
 ---
 <Layout title={f.title} description={f.description}>
-    <Container variant={'xl'} class="items-center pt-24 px-6">
+    <Container variant={'xl'} class="items-center pt-20 md:pt-24 px-4 md:px-6">
         <div class="w-full max-w-2xl">
-<div id="slider" class="flex items-center overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">                
-    {f.photos.map((p: any) => (
+            <div id="slider" class="flex items-center overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                {f.photos.map((p: any) => (
                     <div class="min-w-full snap-center flex items-center justify-center p-1">
-    <div class="border-3 border-base-900 p-2 max-w-full">
-        <Image src={p.src} alt={f.title} class="block w-auto h-auto max-w-full max-h-[75vh]" />
-    </div>
-</div>
+                        <div class="border-3 border-base-900 p-2 max-w-full">
+                            <Image src={p.src} alt={f.title} class="block w-auto h-auto max-w-full max-h-[75vh]" />
+                        </div>
+                    </div>
                 ))}
             </div>
-            <div class="flex justify-between items-center mt-3 font-grunge text-24 uppercase text-base-900">
-                <button id="prev" class="cursor-pointer">←</button>
-                <span id="hitung">1 / {f.photos.length}</span>
-                <button id="next" class="cursor-pointer">→</button>
-            </div>
+            <p id="hitung" class="mt-2 text-center font-grunge text-24 uppercase text-base-900">1 / {f.photos.length}</p>
         </div>
     </Container>
 </Layout>
@@ -34,9 +30,6 @@ const { f } = Astro.props;
     const slider = document.getElementById('slider')!;
     const hitung = document.getElementById('hitung')!;
     const total = slider.children.length;
-    const geser = (arah: number) => slider.scrollBy({ left: arah * slider.clientWidth, behavior: 'smooth' });
-    document.getElementById('prev')!.onclick = () => geser(-1);
-    document.getElementById('next')!.onclick = () => geser(1);
     slider.addEventListener('scroll', () => {
         hitung.textContent = `${Math.round(slider.scrollLeft / slider.clientWidth) + 1} / ${total}`;
     });
