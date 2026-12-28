@@ -1,18 +1,39 @@
 ---
+import { Image } from "astro:assets";
 import Container from "../../elements/Container.astro";
 import Heading from "../../elements/Heading.astro";
 import Text from "../../elements/Text.astro";
-import ImageContainer from "../../elements/ImageContainer.astro";
 import Link from "../../elements/Link.astro";
-import avatar from "../../../assets/images/profil.jpeg";
+import barCode from "../../../assets/ui/barcode.svg";
 import { PROFIL } from "../../../data/profil.js";
+
+const modul = import.meta.glob<{ default: ImageMetadata }>("../../../assets/profil/*.{jpg,jpeg,png,JPG,JPEG,PNG}", { eager: true });
+const daftarFoto = Object.values(modul).map(m => m.default);
 ---
 <Container variant={"xl"} class="md:min-h-screen justify-center pt-24 pb-4 md:pb-12 px-6">
     <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16">
 
         <!-- FOTO: paling atas di HP, di kanan di laptop -->
-        <div class="order-first md:order-last w-full max-w-[240px] md:max-w-none md:flex-[2] md:h-[560px]">
-            <ImageContainer src={avatar} alt={PROFIL.nama} />
+        <div class="order-first md:order-last grid w-full max-w-[240px] md:max-w-none md:flex-[2]">
+            {daftarFoto.map((f, i) => (
+                <div class:list={["foto-slide col-start-1 row-start-1 transition-opacity duration-700", i > 0 && "opacity-0"]}>
+                    <div class="flex flex-col items-end gap-2 w-full">
+                        <Image src={barCode} alt="Bar Code" loading="eager" />
+                        <div class="p-4 border-2 border-base-900 w-full">
+                            <div class="relative w-full aspect-[4/5]">
+                                <Image
+                                    src={f}
+                                    alt={PROFIL.nama}
+                                    loading="eager"
+                                    widths={[300, 450, 700, 1100]}
+                                    sizes="(max-width: 768px) 240px, 500px"
+                                    class="absolute inset-0 w-full h-full object-cover grayscale-75"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
         </div>
 
         <!-- TEKS: urutan di HP berbeda dari di laptop -->
@@ -25,3 +46,14 @@ import { PROFIL } from "../../../data/profil.js";
 
     </div>
 </Container>
+<script>
+    const slides = [...document.querySelectorAll<HTMLElement>('.foto-slide')];
+    let n = 0;
+    if (slides.length > 1) {
+        setInterval(() => {
+            slides[n].classList.add('opacity-0');
+            n = (n + 1) % slides.length;
+            slides[n].classList.remove('opacity-0');
+        }, 2000);
+    }
+</script>

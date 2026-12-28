@@ -19,6 +19,8 @@ photos:
   - src: "./images/kominfo/add4.jpeg"
   - src: "./images/kominfo/add5.jpeg"
   - src: "./images/kominfo/add6.jpeg"
+  - src: "./images/kominfo/add7.jpg"
+  - src: "./images/kominfo/add8.jpg"
   - src: "./images/kominfo/cc.jpeg"
   - src: "./images/kominfo/diesnatpolije.jpeg"
   - src: "./images/kominfo/mirrorself.jpeg"
