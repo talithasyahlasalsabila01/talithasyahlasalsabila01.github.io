@@ -11,26 +11,75 @@ const { f } = Astro.props;
 ---
 <Layout title={f.title} description={f.description}>
     <Container variant={'xl'} class="items-center pt-20 md:pt-24 px-4 md:px-6">
-        <div class="w-full max-w-2xl">
-            <div id="slider" class="flex items-center overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+        <div class="w-full max-w-md md:max-w-4xl">
+            <div id="tumpukan" class="relative w-full h-[68vh] md:h-[80vh] touch-pan-y select-none cursor-grab">
                 {f.photos.map((p: any) => (
-                    <div class="min-w-full snap-center flex items-center justify-center p-1">
-                        <div class="border-3 border-base-900 p-2 max-w-full">
-                            <Image src={p.src} alt={f.title} class="block w-auto h-auto max-w-full max-h-[75vh]" />
+                    <div class="kartu absolute inset-0 flex items-center justify-center">
+                        <div class="border-3 border-base-900 bg-base-100 p-2 max-w-full">
+                            <Image src={p.src} alt={f.title} draggable="false" class="block w-auto h-auto max-w-full max-h-[58vh] md:max-h-[70vh] pointer-events-none" />
                         </div>
                     </div>
                 ))}
             </div>
-            <p id="hitung" class="mt-2 text-center font-grunge text-24 uppercase text-base-900">1 / {f.photos.length}</p>
+            <p id="hitung" class="mt-3 text-center font-grunge text-24 uppercase text-base-900">1 / {f.photos.length}</p>
         </div>
     </Container>
 </Layout>
 
 <script>
-    const slider = document.getElementById('slider')!;
+    const stage = document.getElementById('tumpukan')!;
     const hitung = document.getElementById('hitung')!;
-    const total = slider.children.length;
-    slider.addEventListener('scroll', () => {
-        hitung.textContent = `${Math.round(slider.scrollLeft / slider.clientWidth) + 1} / ${total}`;
+    const semua = [...stage.querySelectorAll<HTMLElement>('.kartu')];
+    let urutan = [...semua];
+    const miring = [0, -3, 3];
+
+    function susun() {
+        urutan.forEach((el, k) => {
+            el.style.transition = 'transform .3s, opacity .3s';
+            if (k < 3) {
+                el.style.transform = `translate(${k * 6}px, ${k * 8}px) rotate(${miring[k]}deg) scale(${1 - k * 0.04})`;
+                el.style.opacity = '1';
+                el.style.zIndex = String(10 - k);
+            } else {
+                el.style.opacity = '0';
+                el.style.zIndex = '0';
+            }
+        });
+        hitung.textContent = `${semua.indexOf(urutan[0]) + 1} / ${semua.length}`;
+    }
+    susun();
+
+    let mulai: number | null = null;
+    let dx = 0;
+
+    stage.addEventListener('pointerdown', e => {
+        mulai = e.clientX;
+        dx = 0;
+        urutan[0].style.transition = 'none';
+        stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', e => {
+        if (mulai === null) return;
+        dx = e.clientX - mulai;
+        urutan[0].style.transform = `translate(${dx}px, 0) rotate(${dx / 20}deg)`;
+    });
+    stage.addEventListener('pointerup', () => {
+        if (mulai === null) return;
+        mulai = null;
+        if (Math.abs(dx) < 5) dx = -100; // ketuk = lanjut
+        if (Math.abs(dx) > 70 && semua.length > 1) {
+            const atas = urutan[0];
+            const kekiri = dx < 0;
+            atas.style.transition = 'transform .25s, opacity .25s';
+            atas.style.transform = `translate(${kekiri ? -150 : 150}%, 0) rotate(${kekiri ? -20 : 20}deg)`;
+            atas.style.opacity = '0';
+            setTimeout(() => {
+                if (kekiri) urutan.push(urutan.shift()!);
+                else urutan.unshift(urutan.pop()!);
+                susun();
+            }, 250);
+        } else {
+            susun();
+        }
     });
 </script>
