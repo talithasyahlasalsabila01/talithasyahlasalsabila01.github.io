@@ -9,7 +9,7 @@ import Heading from "../elements/Heading.astro";
 const vinylTexture = await getImage({src: vinylT, format:"jpg"})
 const vinylDisk = await getImage({src: vinylD, format:"png"})
 const { slug, cover, title, period, badge, category } = Astro.props;
-const ukuran = "w-[170px] h-[170px] sm:w-[220px] sm:h-[220px] md:w-[300px] md:h-[300px] xl:w-[350px] xl:h-[350px]";
+const ukuran = "w-[135px] h-[135px] sm:w-[220px] sm:h-[220px] md:w-[300px] md:h-[300px] xl:w-[350px] xl:h-[350px]";
 ---
 
 <div class:list={["group lg:mx-auto", ukuran.split(" ").filter(c => c.includes("w-")).join(" ")]} data-kategori={category}>
