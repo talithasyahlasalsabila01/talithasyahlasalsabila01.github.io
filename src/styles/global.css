@@ -49,3 +49,9 @@
     --breakpoint-lg: 1200px;
     --breakpoint-xl: 1440px;
 }
+/* HP: kecilkan semua ukuran (huruf, jarak, lebar) sekaligus */
+@media (max-width: 767px) {
+    html {
+        font-size: 10px;
+    }
+}

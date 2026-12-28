@@ -6,18 +6,22 @@ import ImageContainer from "../../elements/ImageContainer.astro";
 import Link from "../../elements/Link.astro";
 import avatar from "../../../assets/images/profil.jpeg";
 import { PROFIL } from "../../../data/profil.js";
-import { getFolders } from "../../../data/folders.js";
 ---
-<Container variant={"xl"} class="min-h-screen justify-center pt-24 pb-12 px-6">
-    <div class="flex md:flex-row flex-col items-center gap-10 md:gap-16">
-        <div class="md:flex-[3] flex flex-col items-start gap-6">
-            <Link variant={'button'} href="/works/kominfo">{PROFIL.jabatan}</Link>
-            <Heading tagName="h1" tagSize="h2">{PROFIL.nama}</Heading>
-            <Text variant={'lg'} class="text-base-900 md:max-w-xl">{PROFIL.bio}</Text>
-            <Text variant={'md'}>{PROFIL.kabinet} · {PROFIL.periode}</Text>
-        </div>
-        <div class="md:flex-[2] w-full md:h-[560px]">
+<Container variant={"xl"} class="md:min-h-screen justify-center pt-24 pb-4 md:pb-12 px-6">
+    <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16">
+
+        <!-- FOTO: paling atas di HP, di kanan di laptop -->
+        <div class="order-first md:order-last w-full max-w-[240px] md:max-w-none md:flex-[2] md:h-[560px]">
             <ImageContainer src={avatar} alt={PROFIL.nama} />
         </div>
+
+        <!-- TEKS: urutan di HP berbeda dari di laptop -->
+        <div class="md:flex-[3] flex flex-col items-center md:items-start gap-4 md:gap-6">
+            <Heading tagName="h1" tagSize="h2" class="order-1 md:order-2 text-center md:text-left">{PROFIL.nama}</Heading>
+            <div class="order-2 md:order-1"><Link variant={'button'} href="/works/kominfo">{PROFIL.jabatan}</Link></div>
+            <Text variant={'md'} class="order-3 md:order-4 text-center md:text-left">{PROFIL.kabinet} · {PROFIL.periode}</Text>
+            <Text variant={'lg'} class="order-4 md:order-3 text-base-900 text-justify md:max-w-xl">{PROFIL.bio}</Text>
+        </div>
+
     </div>
 </Container>
