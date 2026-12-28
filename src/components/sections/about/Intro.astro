@@ -5,13 +5,13 @@ import Text from "../../elements/Text.astro";
 import ContainerBottom from "../../elements/ContainerBottom.astro";
 import { PORTOFOLIO } from "../../../data/profil.js";
 ---
-<Container variant={'md'} class="px-6">
-    <Heading tagName="h2" tagSize="h2" class="text-center">Peran &amp; Skill</Heading>
+<Container variant={'md'} class="px-4 md:px-6">
+    <Heading tagName="h2" tagSize="h2" class="text-center max-md:!text-[30px] max-md:!leading-[1.1]">Peran &amp; Skill</Heading>
     {PORTOFOLIO.map(p => (
         <div class="flex flex-col gap-4">
-            <div class="p-6 border-3 border-base-900 text-base-900">
-                <Text variant={'xl'} class="mb-4">{p.title}</Text>
-                <ul class="list-disc pl-5">{p.items.map(i => <li><Text>{i}</Text></li>)}</ul>
+            <div class="p-6 max-md:p-4 border-3 border-base-900 text-base-900">
+                <Text variant={'xl'} class="mb-3 max-md:!text-[18px] max-md:!leading-tight">{p.title}</Text>
+                <ul class="list-disc pl-5">{p.items.map(i => <li><Text class="max-md:!text-[13px] max-md:!leading-snug">{i}</Text></li>)}</ul>
             </div>
             <ContainerBottom />
         </div>
