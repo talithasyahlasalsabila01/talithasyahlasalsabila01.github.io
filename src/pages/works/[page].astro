@@ -12,10 +12,12 @@ const { f } = Astro.props;
 <Layout title={f.title} description={f.description}>
     <Container variant={'xl'} class="items-center pt-24 px-6">
         <div class="w-full max-w-2xl">
-<div id="slider" class="flex items-center overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] border-3 border-base-900">                
+<div id="slider" class="flex items-center overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">                
     {f.photos.map((p: any) => (
-                    <div class="min-w-full snap-center flex items-center justify-center">
-    <Image src={p.src} alt={f.title} class="w-full h-auto max-h-[80vh] object-contain" />
+                    <div class="min-w-full snap-center flex items-center justify-center p-1">
+    <div class="border-3 border-base-900 p-2 max-w-full">
+        <Image src={p.src} alt={f.title} class="block w-auto h-auto max-w-full max-h-[75vh]" />
+    </div>
 </div>
                 ))}
             </div>
