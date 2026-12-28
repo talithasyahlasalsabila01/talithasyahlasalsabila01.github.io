@@ -7,11 +7,11 @@ const events = (await getFolders()).filter(f => f.category !== "kementerian");
 const filters = [["all", "Semua"], ["bem", "Event BEM"], ["eksternal", "Event Luar"]];
 ---
 <Container variant={'lg'} class="items-center px-6">
-<Heading tagName="h2" tagSize="h2" class="text-center max-md:!text-[30px] max-md:!leading-[1.1]">Event BEM &amp; Event Luar</Heading>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Event BEM &amp; Event Luar</Heading>
     <div class="flex flex-wrap justify-center gap-4">
         {filters.map(([v, t]) => <button data-filter={v} aria-pressed={v === "all" ? "true" : "false"} class="font-grunge text-24 uppercase px-6 py-2 border-2 border-base-900 text-base-900 cursor-pointer aria-pressed:bg-base-900 aria-pressed:text-base-100">{t}</button>)}
     </div>
-<div class="grid grid-cols-2 gap-x-10 gap-y-10 md:gap-16 justify-items-center">
+    <div class="grid lg:grid-cols-2 grid-cols-1 gap-16 justify-items-center">
         {events.map(f => <Work {...f} />)}
     </div>
 </Container>
